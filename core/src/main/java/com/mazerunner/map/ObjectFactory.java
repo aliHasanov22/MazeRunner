@@ -5,14 +5,19 @@ import com.mazerunner.entities.Entry;
 import com.mazerunner.entities.Exit;
 import com.mazerunner.entities.FreePath;
 import com.mazerunner.entities.GameObject;
+import com.mazerunner.entities.TimedSpikeTrap;
 import com.mazerunner.entities.Trap;
 import com.mazerunner.entities.Wall;
 
 /**
- * Factory that creates maze objects from the integer type IDs (0 to 5)
+ * Factory that creates maze objects from the integer type IDs
  * used in .properties map files.
+ * <p>
+ * Ali Hasanov wrote the factory and core object IDs 0..5. Murad Macidzade and
+ * Ali Hasanov added {@link #TIMED_TRAP_ID} (10) for {@link TimedSpikeTrap}.
  *
  * @author Ali Hasanov
+ * @author Murad Macidzade
  */
 public final class ObjectFactory {
 
@@ -34,14 +39,17 @@ public final class ObjectFactory {
     /** Map type ID ({@code 5}) for a moving {@link Enemy} entity. */
     public static final int ENEMY_ID = 5;
 
+    /** Map type ID ({@code 10}) for a toggling {@link TimedSpikeTrap} cell. */
+    public static final int TIMED_TRAP_ID = 10;
+
     /**
      * Instantiates the {@link GameObject} corresponding to {@code typeId} at {@code (x, y)}.
      *
-     * @param typeId numeric map object ID ({@code 0} through {@code 5})
+     * @param typeId numeric map object ID ({@code 0..5} or {@code 10})
      * @param x      horizontal grid coordinate
      * @param y      vertical grid coordinate
      * @return newly created {@link GameObject} for the given ID
-     * @throws IllegalArgumentException if {@code typeId} is not between {@code 0} and {@code 5}
+     * @throws IllegalArgumentException if {@code typeId} is not a supported map tile/entity ID
      */
     public GameObject create(int typeId, int x, int y) {
         switch (typeId) {
@@ -57,6 +65,9 @@ public final class ObjectFactory {
                 return new Trap(x, y);
             case ENEMY_ID:
                 return new Enemy(x, y);
+            // Added by Murad Macidzade & Ali Hasanov for 3rd obstacle integration
+            case TIMED_TRAP_ID:
+                return new TimedSpikeTrap(x, y);
             default:
                 throw new IllegalArgumentException("Unknown map object type ID: " + typeId);
         }

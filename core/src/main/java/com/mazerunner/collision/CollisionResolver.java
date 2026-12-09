@@ -73,7 +73,9 @@ public final class CollisionResolver {
         Set<Long> nowTouching = new HashSet<>();
         GameObject newHit = null;
         for (GameObject hazard : hazards) {
-            if (hazard instanceof Damaging && player.collidesWith(hazard)) {
+            if (hazard instanceof Damaging
+                    && ((Damaging) hazard).getDamageAmount() > 0
+                    && player.collidesWith(hazard)) {
                 nowTouching.add(hazard.getId());
                 if (newHit == null && !touchingHazards.contains(hazard.getId())) {
                     newHit = hazard;
