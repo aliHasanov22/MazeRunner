@@ -11,7 +11,6 @@ import com.mazerunner.entities.Enemy;
 import com.mazerunner.entities.Entry;
 import com.mazerunner.entities.GameObject;
 import com.mazerunner.entities.Player;
-import com.mazerunner.entities.TimedSpikeTrap;
 import com.mazerunner.events.EventBus;
 import com.mazerunner.events.GameEvent;
 import com.mazerunner.input.Direction;
@@ -195,14 +194,6 @@ public final class GameWorld {
         Entry entry = map.findEntry();
         player.resetForNewGame(entry.getX(), entry.getY(), Player.DEFAULT_LIVES);
         map.resetEnemies();
-        for (int x = 0; x < map.getWidth(); x++) {
-            for (int y = 0; y < map.getHeight(); y++) {
-                GameObject tile = map.getTileAt(x, y);
-                if (tile instanceof TimedSpikeTrap) {
-                    ((TimedSpikeTrap) tile).resetForNewGame();
-                }
-            }
-        }
         collectables.clear();
         collectables.addAll(startingCollectables);
         score = 0;
@@ -226,12 +217,6 @@ public final class GameWorld {
         elapsedSeconds += deltaSeconds;
         player.updateEffects(deltaSeconds);
         collisionResolver.update(deltaSeconds);
-
-        for (int x = 0; x < map.getWidth(); x++) {
-            for (int y = 0; y < map.getHeight(); y++) {
-                map.getTileAt(x, y).update(deltaSeconds, this);
-            }
-        }
 
         for (Enemy enemy : map.getEnemies()) {
             enemy.update(deltaSeconds, this);

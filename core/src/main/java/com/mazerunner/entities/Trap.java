@@ -1,30 +1,26 @@
 package com.mazerunner.entities;
 
 /**
- * Static spike trap tile that removes 1 life when touched.
- * <p>
- * Ali Hasanov created the initial Trap tile for core collision handling, and
- * Murad Macidzade finalized its obstacle contract and unit tests.
+ * A static hazard tile (such as spikes) that damages the player on contact.
  *
  * @author Ali Hasanov
- * @author Murad Macidzade
  */
 public final class Trap extends GameObject implements Damaging {
 
     /**
-     * Creates a trap at (x, y).
+     * Creates a static trap tile at the given grid coordinates.
      *
-     * @param x grid x coordinate
-     * @param y grid y coordinate
+     * @param x horizontal grid coordinate
+     * @param y vertical grid coordinate
      */
     public Trap(int x, int y) {
         super(x, y);
     }
 
     /**
-     * Returns how many lives the player loses on hit.
+     * Returns the life damage dealt when the player steps onto this trap.
      *
-     * @return 1 life
+     * @return {@code 1} life lost per hit
      */
     @Override
     public int getDamageAmount() {
